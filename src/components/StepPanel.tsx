@@ -1,3 +1,6 @@
+import { useEffect } from 'react'
+import { createPortal } from 'react-dom'
+import { useIsMobile } from '../hooks/useIsMobile'
 import type { Condition, FlowStep, Grip, Result, ShotType } from '../types'
 import { SHOT_TYPES } from '../types'
 import { SHOT_TYPE_ICONS } from './ShotIcons'
@@ -69,18 +72,23 @@ export function StepPanel({
   onCancel,
   style,
 }: StepPanelProps) {
-  return (
+  const isMobile = useIsMobile()
+
+  useEffect(() => {
+    if (!isMobile) return
+    document.body.style.overflow = 'hidden'
+    return () => { document.body.style.overflow = '' }
+  }, [isMobile])
+
+  const panelContent = (
     <div
-      className="absolute z-30 w-[min(320px,calc(100vw-24px))] animate-fade-in-up
+      className="w-full max-w-sm animate-fade-in-up
         bg-surface-elevated/95 backdrop-blur-md border border-emerald-500/30 rounded-2xl p-3
         shadow-2xl shadow-black/50"
-      style={style}
       onPointerDown={(e) => e.stopPropagation()}
     >
       <div className="flex items-center justify-between mb-2">
-        <div>
-          <p className="text-[10px] text-slate-500 uppercase tracking-wider">{step}/4 · {STEP_LABELS[step]}</p>
-        </div>
+        <p className="text-[10px] text-slate-500 uppercase tracking-wider">{step}/4 · {STEP_LABELS[step]}</p>
         <button
           type="button"
           onPointerDown={(e) => { e.stopPropagation(); onCancel() }}
@@ -99,7 +107,7 @@ export function StepPanel({
       {step === 1 && (
         <>
           <p className="text-[10px] text-slate-500 mb-1.5">Pukulan lawan sebelum pemain memukul?</p>
-          <div className="grid grid-cols-3 gap-1 max-h-[168px] overflow-y-auto">
+          <div className="grid grid-cols-3 gap-1 max-h-[40dvh] overflow-y-auto">
             {SHOT_TYPES.map((type) => {
               const Icon = SHOT_TYPE_ICONS[type]
               return (
@@ -130,7 +138,7 @@ export function StepPanel({
       {step === 2 && (
         <>
           <p className="text-[10px] text-slate-500 mb-1.5">Balasan pemain?</p>
-          <div className="grid grid-cols-3 gap-1 max-h-[168px] overflow-y-auto">
+          <div className="grid grid-cols-3 gap-1 max-h-[40dvh] overflow-y-auto">
             {SHOT_TYPES.map((type) => {
               const Icon = SHOT_TYPE_ICONS[type]
               return (
@@ -175,6 +183,27 @@ export function StepPanel({
           </div>
         </>
       )}
+    </div>
+  )
+
+  if (isMobile) {
+    return createPortal(
+      <div
+        className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm"
+        onPointerDown={onCancel}
+      >
+        {panelContent}
+      </div>,
+      document.body,
+    )
+  }
+
+  return (
+    <div
+      className="absolute z-30 w-[min(320px,calc(100vw-24px))]"
+      style={style}
+    >
+      {panelContent}
     </div>
   )
 }

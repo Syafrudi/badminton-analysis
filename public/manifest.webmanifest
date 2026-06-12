@@ -1,0 +1,25 @@
+{
+  "name": "Badminton Shot Tracker",
+  "short_name": "Shot Tracker",
+  "description": "Pencatatan dan analisis pukulan bulu tangkis real-time di lapangan",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f1419",
+  "theme_color": "#0f1419",
+  "orientation": "portrait",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

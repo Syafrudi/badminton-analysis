@@ -194,7 +194,7 @@ export function BadmintonCourt({ shots, pendingShot, onCourtTap, overlay }: Badm
       {overlay}
 
       <p className="text-center text-xs text-slate-500 mt-3">
-        Ketuk lapangan untuk catat pukulan · Ketuk lokasi lain untuk pindah / batalkan
+        Ketuk lapangan saat pemain memukul · Menu isian muncul di tengah (HP)
       </p>
     </div>
   )
